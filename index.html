@@ -1,0 +1,508 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14201f"><title>Poker trainer · River Room</title><style>:root{color-scheme:dark;--bg:#0c1414;--panel:#14201f;--panel2:#1a2826;--line:#30403c;--ink:#f1f0e5;--muted:#a2b3a9;--gold:#e7c58b;--mint:#a6dfbd;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif;font-family:var(--sans);color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% -20%,#213832 0,transparent 55%),var(--bg);min-height:100vh}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:7px;padding:9px 13px;font-weight:600}button:hover:not(:disabled),select:hover{filter:brightness(1.13);border-color:#798c7a}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.38;cursor:default}a{color:var(--mint)}h1,h2,h3,h4,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal}h1{font-size:clamp(34px,4vw,55px);line-height:1.07;letter-spacing:-2px}h2{font-size:29px;letter-spacing:-.8px}h3{font-size:22px;letter-spacing:-.4px}p{line-height:1.55}.sub,.muted{color:var(--muted)}.sub{font-size:14px;margin-top:8px}.kicker,.label{font-size:10px;letter-spacing:1.9px;text-transform:uppercase;font-weight:700;color:var(--gold)}.kicker{margin-bottom:10px}.label{color:var(--muted);letter-spacing:1.3px}.mono,.amount,.pill{font-variant-numeric:tabular-nums}.appbar{height:72px;border-bottom:1px solid var(--line);background:#101b19}.bar-inner,.page{max-width:1510px;margin:auto;padding:0 clamp(16px,3.5vw,56px)}.bar-inner,.brand,nav,.row,.between,.tabs,.actions,.quick,.statline,.seatname,.tool-row,.logline,.switcher{display:flex;align-items:center}.bar-inner{height:100%;gap:clamp(16px,5vw,82px)}.brand{gap:11px;font:600 25px var(--serif);letter-spacing:-1px;white-space:nowrap}.logo{position:relative;width:36px;height:39px;display:inline-grid;place-items:center;font:29px var(--serif);color:#18392c;z-index:0}.logo:before,.logo:after{content:'';position:absolute;width:25px;height:32px;border-radius:4px;background:#e9ca96;z-index:-1;transform:rotate(10deg);border:1px solid #11251d}.logo:before{transform:translateX(-5px) rotate(-13deg);background:#688e76}.bar-inner nav{align-self:stretch;gap:22px}.nav{border:0;border-radius:0;background:none;font-size:13px;padding:0 3px;color:var(--muted);border-bottom:2px solid transparent}.nav.active{color:var(--ink);border-bottom-color:var(--gold)}.table-status{margin-left:auto;font-size:12px;color:#bfccc2;display:flex;align-items:center;gap:8px;white-space:nowrap}.dot{width:7px;height:7px;background:#9cd9a9;border-radius:50%;display:inline-block;box-shadow:0 0 9px #91d2a23b}.page{padding-bottom:42px}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:29px 0 23px}.speed{color:#c5cfc8;font-size:12px;display:flex;align-items:center;gap:8px}select{background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:7px}.layout{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(252px,1fr);gap:18px;align-items:start}.panel,.railbox{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden}.between{justify-content:space-between;gap:10px}.panelhead{padding:14px 20px;border-bottom:1px solid var(--line);background:#172321}.handnum{font-size:12px;font-weight:700;color:#e5e6d9}.pill{padding:4px 9px;border:1px solid #42604d;color:#bfddbe;background:#1f3529;border-radius:20px;font-weight:600;font-size:11px;white-space:nowrap}.street{margin-left:9px}.blind{font-size:12px;color:var(--muted)}.arena{height:clamp(325px,32vw,440px);position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#243e35,#142620 69%,#101d1a);border-bottom:1px solid var(--line)}.felt{position:absolute;inset:15% 6% 12%;border-radius:999px;border:7px solid #3c3c30;background:radial-gradient(ellipse at 50% 25%,#33644f,#224b3a 60%,#193d2f);box-shadow:0 0 0 2px #181e18,0 0 0 4px #56523d,0 10px 18px #030c0990,inset 0 0 0 2px #9d8e5e85,inset 0 0 28px #0d3027}.felt:before{content:'';position:absolute;inset:12px;border:1px solid #afc49540;border-radius:999px}.felt:after{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.3;background:repeating-linear-gradient(41deg,transparent 0 2px,#4d71561f 2px 3px),repeating-linear-gradient(-42deg,transparent 0 3px,#9eb09b21 3px 4px)}.centerfelt{position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:9px}.potbadge{display:flex;gap:8px;align-items:center;border:1px solid #739b7d70;background:#102d23;color:#e9ebd6;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600}.chipicon{display:inline-block;width:15px;height:15px;border-radius:50%;border:3px dashed #e4bc76;outline:1px solid #dec293;background:#95703d;box-shadow:inset 0 0 0 1px #d1ae6e}.boards,.hole,.minirow{display:flex;align-items:center;gap:5px}.slot,.card{height:clamp(48px,4.4vw,65px);width:clamp(33px,3.2vw,47px);border-radius:5px}.slot{border:1px dashed #b1d2ad57;display:grid;place-items:center;color:#b1d2ad32;font:18px Georgia;background:#94b89a09}.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:4px 5px;background:linear-gradient(135deg,#fffdf2,#e8e7d8);color:#1b302b;border:1px solid #fffcde;border-radius:5px;font-family:Georgia,serif;box-shadow:0 3px 6px #0b18184d;line-height:1;font-weight:bold}.card b{font-size:clamp(16px,1.65vw,24px)}.card em{align-self:flex-end;font-style:normal;font-size:clamp(20px,2vw,30px)}.redcard{color:#a84437}.seat{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-50%)}.seat.s0{top:80%;left:50%}.seat.s1{top:48%;left:10%}.seat.s2{top:15%;left:50%}.seat.s3{top:48%;left:90%}.plaque{position:relative;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#26322c,#192622);border:1px solid #667063;border-radius:9px;padding:6px 9px;box-shadow:0 3px 7px #07161165;min-width:99px}.acting .plaque{border-color:#d9ba7e;box-shadow:0 0 0 2px #c7a56936,0 3px 6px #06171199}.avatar{width:30px;height:30px;border-radius:50%;border:2px dashed #e8e4c28a;outline:1px solid #778673;display:grid;place-items:center;font:bold 15px Georgia;background:#4f7766;color:#f0f1d9}.s1 .avatar{background:#846550}.s2 .avatar{background:#5c6983}.s3 .avatar{background:#866044}.seatname{font-size:12px;font-weight:700;gap:5px}.seatpos{font-size:9px;color:#d7c393}.stack{color:#c9d6c8;font-size:11px;font-variant-numeric:tabular-nums}.backpair{display:flex;gap:2px;margin-bottom:-8px}.back{width:16px;height:22px;border:1px solid #c3c49f;border-radius:3px;background:repeating-linear-gradient(45deg,#3c6352 0 2px,#64846c 2px 3px);transform:rotate(-10deg)}.back+.back{transform:rotate(10deg)}.s0 .hole{margin-bottom:-7px;z-index:1}.s0 .card{width:40px;height:53px}.s0 .card:first-child{transform:rotate(-6deg)}.s0 .card:last-child{transform:rotate(6deg)}.folded{opacity:.5}.last{position:absolute;top:100%;font-size:10px;color:#e0dfc9;margin-top:3px;white-space:nowrap;text-shadow:0 1px 3px #000}.decision{padding:16px 20px 18px}.decision h3{font-size:23px}.hintline{font-size:12px;color:var(--muted);margin:3px 0 13px}.actions{gap:8px}.actions button{min-height:44px;font-size:14px;flex:1}.actions .foldbtn{background:#332925;color:#e4b5a2;border-color:#56413a}.callbtn{background:#23392f;color:#c7e4c9;border-color:#48634f}.primary,.actions .primary{background:var(--gold);color:#28261a;border-color:#e7c58b}.raisebox{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.quick{gap:6px;flex-wrap:wrap}.quick button{font-size:11px;padding:5px 8px}.quick input[type=number]{width:70px;background:#101a17;border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:5px}.quick label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px;margin-right:auto}.quick input[type=range]{width:100%;accent-color:var(--gold)}.rail{display:grid;gap:14px}.railbox{padding:17px 18px}.railbox h2{font-size:23px}.railtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}.symbol{width:31px;height:31px;background:#2d3e32;border:1px solid #425849;border-radius:8px;display:grid;place-items:center;color:var(--gold);font-size:18px}.contextgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.metric{padding:10px;background:#101b18;border-radius:6px;border:1px solid #293a31}.metric b{display:block;margin-top:3px;font-size:18px;font-weight:600}.metric small{color:var(--muted);font-size:11px}.coachtxt{color:#c8d3c9;font-size:12px;line-height:1.6}.coachbtn{width:100%;margin-top:12px;font-size:12px;color:var(--mint);border-color:#3d5c48;background:#20352a}.feed{max-height:172px;overflow:auto;scrollbar-width:thin}.logline{justify-content:space-between;gap:5px;padding:8px 0;border-top:1px solid #2a3932;font-size:12px}.logline span:last-child{color:var(--muted);text-align:right}.feedstreet{padding:6px 0 3px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}.sessionstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sessionstats b{display:block;font:22px var(--serif);margin-bottom:3px}.sessionstats small{font-size:10px;color:var(--muted)}.thinbtn{font-size:11px;padding:5px 8px}.practicefoot{font-size:11px;color:var(--muted);margin-top:14px}.sheet{padding:22px}.guidegrid{display:grid;grid-template-columns:minmax(205px,1fr) minmax(0,2.7fr);gap:18px}.toc{padding:12px;height:fit-content}.tocgroup{color:var(--gold);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;margin:13px 6px 5px}.toc button{display:block;width:100%;text-align:left;background:none;color:var(--muted);border:1px solid transparent;font-size:13px;font-weight:500;padding:7px}.toc button.selected{color:var(--ink);background:#27382e;border-color:#425b49}.article{padding:clamp(20px,3vw,42px);max-width:980px}.article h2{font-size:clamp(30px,3vw,41px)}.article h3{margin:21px 0 6px}.article p,.reviewcard p{color:#c5d1c7;font-size:14px;line-height:1.7}.article .intro{color:var(--muted);margin:8px 0 20px}.example,.quiz{background:#1c2e25;border:1px solid #365342;padding:15px 18px;border-radius:9px;margin:20px 0}.example .kicker,.quiz .kicker{margin-bottom:6px}.quiz{background:#1f2921}.choices{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.choices button{font-size:12px}.correct{color:var(--mint)}.wrong{color:#f4bd9b}.sources{margin:20px 0;font-size:13px}.sources a{display:block;margin:8px 0}.archrow{display:flex;width:100%;align-items:center;text-align:left;gap:20px;padding:16px;margin-top:8px}.archrow span:last-child{margin-left:auto}.positive{color:#abe0ba}.negative{color:#edb4a2}.empty{text-align:center;padding:38px 15px}.empty p{margin:8px auto 17px;max-width:470px}.overlay{position:fixed;inset:0;background:#06100edb;z-index:20;display:grid;place-items:center;padding:16px}.dialog{width:min(760px,100%);max-height:90vh;overflow:auto;border:1px solid #4f6455;border-radius:14px;background:#15211d;padding:clamp(17px,3vw,30px);box-shadow:0 20px 80px #0008}.dialoghead{align-items:flex-start;margin-bottom:12px}.resultsummary{background:#1e3026;border:1px solid #3a5242;padding:12px 15px;border-radius:8px;font-size:13px;margin:12px 0}.showrow{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:12px;margin:7px 0}.reviewcard{border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0}.reviewcard h3{font-size:21px;margin:6px 0}.reviewcard p{font-size:13px}.reviewcard .snap{font-size:12px;color:var(--muted);margin-bottom:6px}.reviewcard .read{color:var(--gold);font-weight:600}.dialogfoot{margin-top:14px;display:flex;justify-content:flex-end;gap:8px}.reviewactions{font-size:12px;color:var(--muted);margin:8px 0}.reviewactions summary{cursor:pointer}summary{cursor:pointer}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.warning{color:#f1c08b;font-size:12px;margin:10px 0}.handstrip{display:flex;gap:10px;align-items:center}.cardtext{font-family:Georgia,serif;color:#ede7cc;letter-spacing:1px}.study-nav{display:flex;justify-content:space-between;gap:10px}.guideonly{max-width:880px;margin:30px auto;padding:0 18px}.guideonly .article{margin:18px 0}.guideonly header{position:static}.guideonly h1{margin-top:22px}.guideonly ol{columns:2;padding-left:22px}.guideonly li{margin:7px}.guideonly .sources a{display:inline}.inline-lab{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.inline-lab label{display:grid;font-size:12px;color:var(--muted);gap:4px}.inline-lab input{width:100px;padding:7px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px}
+.stack,.seatname{white-space:nowrap}.rangegrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;margin:12px 0}.rangegrid span{display:grid;place-items:center;aspect-ratio:1.55;background:#24322b;border-radius:2px;color:#bbc5b9;font-size:clamp(8px,.85vw,13px);font-weight:600}.rangegrid .openhand{background:#a6caa3;color:#163326}.choices button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}@media(max-width:480px){.rangegrid{gap:1px}.rangegrid span{font-size:8px;aspect-ratio:.85}}
+@media(min-width:1500px){.layout{grid-template-columns:minmax(0,2.8fr) minmax(285px,1fr)}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 235px;gap:12px}.bar-inner,.page{padding-left:18px;padding-right:18px}.plaque{min-width:75px;padding:5px;gap:5px}.avatar{width:23px;height:23px;font-size:12px}.railbox{padding:13px}.arena{height:335px}.s0 .card{width:36px;height:47px}.guidegrid{grid-template-columns:190px 1fr}}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.railbox:last-child{grid-column:1/-1}.pagehead{margin:23px 0 16px}.bar-inner{gap:20px}.bar-inner nav{gap:12px}.brand{font-size:21px}.table-status{display:none}.appbar{height:60px}.guidegrid{grid-template-columns:1fr}.toc{display:flex;overflow:auto;gap:4px}.toc .tocgroup{display:none}.toc button{width:auto;white-space:nowrap}.guideonly ol{columns:1}.speed{flex-direction:column;align-items:flex-end;gap:3px}.arena{height:340px}.seat.s2{top:14%}.seat.s0{top:81%}}
+@media(max-width:480px){.bar-inner,.page{padding-left:12px;padding-right:12px}.bar-inner{gap:12px;justify-content:space-between}.bar-inner nav{gap:7px}.nav{font-size:11px}.brand{gap:4px;font-size:20px}.logo{transform:scale(.83);width:31px}.pagehead{align-items:center}.sub{font-size:12px}.kicker{font-size:9px}.arena{height:326px}.felt{inset:16% 3% 16%;border-width:5px}.seat.s1{left:13%;top:35%}.seat.s3{left:87%;top:35%}.centerfelt{top:52%}.seat.s0{top:80%}.plaque{min-width:70px}.last{font-size:9px}.avatar{width:20px;height:20px}.boards{gap:3px}.slot,.boards .card{width:29px;height:41px}.panelhead,.decision{padding:12px}.actions{gap:5px}.actions button{padding:7px;font-size:13px}.rail{grid-template-columns:1fr}.contextgrid{margin-bottom:8px}.archrow{gap:8px;font-size:12px}.blind{font-size:10px}.article{padding:17px}.quick{gap:4px}.quick button{padding:5px 6px}}
+@media print{*{color:#111!important;background:white!important;box-shadow:none!important}.guideonly{margin:0;max-width:none}.guideonly .article{border:0;padding:0;break-before:page}.guideonly .no-print{display:none}.example,.quiz{break-inside:avoid}.guideonly p{font-size:11pt}.guideonly a{text-decoration:none}.sources{overflow-wrap:anywhere}}
+</style></head><body><div id="shell"><header class="appbar"><div class="bar-inner"><div class="brand"><span class="logo" aria-hidden="true">♠</span>River Room</div><nav aria-label="Main navigation"><button class="nav" data-nav="table">Table</button><button class="nav" data-nav="guide">Strategy guide</button><button class="nav" data-nav="archive">Hand history</button></nav><div class="table-status"><span class="dot"></span> Play-chip table</div></div></header><main class="page" id="main"></main></div><div id="modalRoot"></div><noscript>Enable JavaScript to play River Room. The companion strategy guide can be read without JavaScript.</noscript><script>const Poker = (() => {
+  const names = ['You', 'Mara', 'Ellis', 'Juno'];
+  const styles = ['Hero', 'Tight-aggressive', 'Loose-passive', 'Loose-aggressive'];
+  const streets = ['Preflop', 'Flop', 'Turn', 'River'];
+  const classes = ['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+  const ranks = '23456789TJQKA', suits = '♠♥♦♣';
+  const rank = c => c % 13 + 2, suit = c => Math.floor(c / 13);
+  const face = c => ranks[c % 13].replace('T','10') + suits[suit(c)];
+  const sum = a => a.reduce((v,x)=>v+x,0);
+  const pot = g => sum(g.p.map(p=>p.total));
+  function shuffle() {
+    const d = Array.from({length:52},(_,i)=>i), buf = new Uint32Array(1);
+    for(let i=51;i>0;i--){
+      const bound = 4294967296 - 4294967296 % (i+1);
+      do { crypto.getRandomValues(buf); } while(buf[0]>=bound);
+      const j=buf[0]%(i+1); [d[i],d[j]]=[d[j],d[i]];
+    }
+    return d;
+  }
+  function straight(mask){
+    if(mask & (1<<14)) mask |= 2;
+    let run = mask & (mask<<1) & (mask<<2) & (mask<<3) & (mask<<4);
+    return run ? 31-Math.clz32(run) : 0;
+  }
+  function score(cat, rs){
+    let n=cat;
+    for(let i=0;i<5;i++) n=n*15+(rs[i]||0);
+    return n;
+  }
+  function evaluate(cards){
+    const counts=new Uint8Array(15), sm=[0,0,0,0], sc=[0,0,0,0];
+    let mask=0;
+    for(const c of cards){const r=rank(c),s=suit(c); counts[r]++; sm[s]|=1<<r; sc[s]++; mask|=1<<r;}
+    const groups=[[],[],[],[],[]], all=[];
+    for(let r=14;r>=2;r--) if(counts[r]){groups[counts[r]].push(r);all.push(r);}
+    const fs=sc.findIndex(x=>x>=5), sf=fs>=0?straight(sm[fs]):0;
+    if(sf) return score(8,[sf]);
+    if(groups[4].length){const q=groups[4][0];return score(7,[q,all.find(r=>r!==q)]);}
+    const t=groups[3][0], pair=all.find(r=>r!==t&&counts[r]>=2);
+    if(t&&pair) return score(6,[t,pair]);
+    if(fs>=0) return score(5,all.filter(r=>sm[fs]&(1<<r)));
+    const st=straight(mask); if(st) return score(4,[st]);
+    if(t) return score(3,[t,...all.filter(r=>r!==t).slice(0,2)]);
+    if(groups[2].length>=2){const [a,b]=groups[2];return score(2,[a,b,all.find(r=>r!==a&&r!==b)]);}
+    if(pair) return score(1,[pair,...all.filter(r=>r!==pair).slice(0,3)]);
+    return score(0,all);
+  }
+  function handName(cards){return classes[Math.floor(evaluate(cards)/15**5)];}
+  function pos(g,i){return ['BTN','SB','BB','CO'][(i-g.btn+4)%4];}
+  function pay(p,n){p.stack-=n;p.bet+=n;p.total+=n;}
+  function line(g,i,msg,kind='',to=0){g.log.push({st:g.st,i,msg,kind,to});}
+  function newHand(old){
+    const d=shuffle(), num=old?old.num+1:1, btn=old?(old.btn+1)%4:1;
+    const p=names.map((name,i)=>{
+      const stack=old?.p[i].stack||200;
+      return {name,stack,start:stack,hole:[d.pop(),d.pop()],bet:0,total:0,fold:false,acted:null,last:''};
+    });
+    const g={num,btn,p,d,board:[],st:0,level:2,inc:2,turn:0,done:false,log:[],reviews:[],payout:[]};
+    for(const [offset,amt] of [[1,1],[2,2]]){
+      const i=(btn+offset)%4, n=Math.min(p[i].stack,amt);pay(p[i],n);line(g,i,'posts '+n,'blind',n);
+    }
+    advance(g,(btn+2)%4);
+    return g;
+  }
+  const active=g=>g.p.filter(p=>!p.fold);
+  function legal(g,i){
+    const p=g.p[i], others=g.p.filter((q,j)=>i!==j&&!q.fold), match=Math.max(0,...others.map(q=>q.bet+q.stack));
+    const max=p.bet+p.stack, min=g.level+g.inc;
+    const call=Math.min(p.stack,Math.max(0,Math.min(g.level,match)-p.bet));
+    const open=p.acted===null||g.level-p.acted>=g.inc;
+    const raise=open&&match>g.level&&others.some(q=>q.stack>0)&&max>g.level;
+    return {call,raise,min:Math.min(min,max),max,check:call===0};
+  }
+  function act(g,i,a){
+    if(g.done||g.turn!==i)throw Error('Action out of turn');
+    const p=g.p[i],l=legal(g,i);
+    if(a.type==='fold' && l.call){p.fold=true;p.last='Fold';line(g,i,'folds','fold');}
+    else if(a.type==='call' && l.call){pay(p,l.call);p.last='Call '+l.call;line(g,i,'calls '+l.call+(p.stack?'':' · all-in'),'call',p.bet);}
+    else if(a.type==='check' && !l.call){p.last='Check';line(g,i,'checks','check');}
+    else if(a.type==='raise'&&l.raise&&Number.isInteger(a.to)&&a.to>=l.min&&a.to<=l.max){
+      const was=g.level, delta=a.to-was;pay(p,a.to-p.bet);
+      g.inc=Math.max(g.inc,delta);g.level=a.to;
+      p.last=(was?'Raise to ':'Bet ')+a.to;line(g,i,(was?'raises to ':'bets ')+a.to+(p.stack?'':' · all-in'),'raise',a.to);
+    } else throw Error('Illegal action');
+    p.acted=g.level;
+    advance(g,i);
+  }
+  function advance(g,after){
+    while(true){
+      const live=active(g), able=live.filter(p=>p.stack>0);
+      if(live.length===1){settle(g);return;}
+      for(let k=1;k<=4;k++){
+        const i=(after+k)%4,p=g.p[i];
+        if(!p.fold&&p.stack>0 && ((able.length>1 && p.acted===null)||p.bet<Math.min(g.level,Math.max(...live.filter(q=>q!==p).map(q=>q.bet+q.stack))))){g.turn=i;return;}
+      }
+      if(g.st===3){settle(g);return;}
+      g.st++;g.d.pop();
+      for(let j=0;j<(g.st===1?3:1);j++)g.board.push(g.d.pop());
+      g.level=0;g.inc=2;
+      g.p.forEach(p=>{p.bet=0;p.acted=null;if(!p.fold)p.last='';});
+      after=g.btn;
+    }
+  }
+  function settle(g){
+    const levels=[...new Set(g.p.map(p=>p.total).filter(Boolean))].sort((a,b)=>a-b);
+    let prev=0; g.payout=[];g.won=[0,0,0,0];
+    for(const n of levels){
+      const paid=g.p.map((p,i)=>p.total>=n?i:-1).filter(i=>i>=0),amount=(n-prev)*paid.length;
+      prev=n;
+      let eligible=paid.filter(i=>!g.p[i].fold),winners=eligible;
+      if(paid.length===1) winners=paid;
+      else if(eligible.length>1){
+        const vals=eligible.map(i=>evaluate([...g.p[i].hole,...g.board])),best=Math.max(...vals);
+        winners=eligible.filter((i,j)=>vals[j]===best);
+      }
+      winners.sort((a,b)=>(a-g.btn+3+4)%4-(b-g.btn+3+4)%4);
+      winners.forEach((i,k)=>{const award=Math.floor(amount/winners.length)+(k<amount%winners.length?1:0);g.p[i].stack+=award;g.won[i]+=award;});
+      g.payout.push({amount,winners,refund:paid.length===1});
+    }
+    g.done=true;g.turn=-1;
+  }
+  // A deliberately simple ordering for four-handed cash practice, in [0,1].
+  function quality(h){
+    let [a,b]=h.map(rank).sort((a,b)=>b-a);
+    if(a===b)return .53+(a-2)*.038;
+    return Math.min(.97,.025*(a-2)+.025*(b-2)+(a>=11?.09:0)+(a===14?.08:0)+(suit(h[0])===suit(h[1])?.11:0)+(a-b<=2?.08:0));
+  }
+  function visiblePot(g,i){
+    const limit=g.p[i].total+g.p[i].stack;
+    return sum(g.p.map(p=>Math.min(p.total,limit)));
+  }
+  function publicRange(g,i){
+    let raises=0,floor=0;
+    const style=[0,.07,-.08,-.04][i], position=pos(g,i);
+    for(const e of g.log.filter(e=>e.st===0)){
+      if(e.kind==='raise')raises++;
+      if(e.i!==i)continue;
+      if(e.kind==='raise')floor=Math.max(floor,raises===1?({BTN:.39,CO:.50,SB:.44,BB:.63})[position]+style:raises===2?.84+style/3:.92+style/3);
+      if(e.kind==='call')floor=Math.max(floor,(raises>=2?.68:raises===1?.45:.31)+style);
+    }
+    return {floor,post:g.log.filter(e=>e.i===i&&e.st>0&&['raise','call'].includes(e.kind))};
+  }
+  function drawPotential(h,board){
+    if(board.length<3||board.length>4)return false;
+    const all=[...h,...board],mask=all.reduce((m,c)=>m|(1<<rank(c))|(rank(c)===14?2:0),0);
+    if(h.some(c=>all.filter(x=>suit(x)===suit(c)).length===4))return true;
+    if(straight(mask))return false;
+    const boardMask=board.reduce((m,c)=>m|(1<<rank(c))|(rank(c)===14?2:0),0);
+    let outs=0;
+    for(let r=2;r<=14;r++){
+      const bit=(1<<r)|(r===14?2:0);
+      if(!(mask&(1<<r))&&straight(mask|bit)>straight(boardMask|bit))outs++;
+    }
+    return outs>1;
+  }
+  function weightedRange(deck,r,g){
+    const pairs=[],edges=[];let weight=0;
+    for(let a=0;a<deck.length;a++)for(let b=0;b<a;b++){
+      const h=[deck[a],deck[b]],q=quality(h);
+      let w=q>=r.floor?1:q>=r.floor-.10?.22:r.floor>.75?.008:.045;
+      for(const e of r.post){
+        const board=g.board.slice(0,e.st+2),cat=Math.floor(evaluate([...h,...board])/15**5);
+        const boardCat=Math.floor(evaluate(board)/15**5), pairOnBoard=board.some(c=>h.some(x=>rank(c)===rank(x)));
+        const personal=cat>boardCat || pairOnBoard || rank(h[0])===rank(h[1]);
+        const strong=personal&&cat>=2, pair=personal&&cat>=1, draw=drawPotential(h,board);
+        const top=pair && (h.some(x=>rank(x)===Math.max(...board.map(rank))) || (rank(h[0])===rank(h[1])&&rank(h[0])>Math.max(...board.map(rank))));
+        w*=strong?1:top?.79:pair?(e.kind==='call'?.58:.28):draw?.45:(e.kind==='call'?.09:.12);
+      }
+      weight+=w;pairs.push(h);edges.push(weight);
+    }
+    return {pairs,edges,weight};
+  }
+  function samplePair(range,used){
+    while(true){
+      const x=Math.random()*range.weight;let lo=0,hi=range.edges.length-1;
+      while(lo<hi){const mid=(lo+hi)>>1;if(range.edges[mid]<=x)lo=mid+1;else hi=mid;}
+      const h=range.pairs[lo];if(!used.has(h[0])&&!used.has(h[1]))return h;
+    }
+  }
+  function equity(g,i,trials){
+    const known=[...g.p[i].hole,...g.board], deck=Array.from({length:52},(_,k)=>k).filter(c=>!known.includes(c));
+    const rivals=g.p.map((p,j)=>!p.fold&&j!==i?publicRange(g,j):null).filter(Boolean);
+    const ranges=rivals.map(r=>weightedRange(deck,r,g));
+    let total=0;
+    for(let t=0;t<trials;t++){
+      const used=new Set(),opponents=[];
+      for(const r of ranges){
+        const hole=samplePair(r,used);used.add(hole[0]);used.add(hole[1]);opponents.push(hole);
+      }
+      const board=g.board.slice();while(board.length<5){const c=deck[Math.floor(Math.random()*deck.length)];if(!used.has(c)){used.add(c);board.push(c);}}
+      const me=evaluate([...g.p[i].hole,...board]),others=opponents.map(h=>evaluate([...h,...board]));
+      if(others.every(s=>s<=me))total+=1/(1+others.filter(s=>s===me).length);
+    }
+    return total/trials;
+  }
+  function advise(g,i,bot=false){
+    const l=legal(g,i),p=g.p[i], position=pos(g,i), q=quality(p.hole), opp=active(g).length-1;
+    const ep=visiblePot(g,i),odds=l.call/(ep+l.call||1), eq=equity(g,i,bot?60:900);
+    const pref=g.st===0, unopened=pref&&g.level===2;
+    let type=l.call?'call':'check', why='',close=false;
+    const inPosition=position==='BTN'||g.p.every((v,j)=>j===i||v.fold||!v.stack||((j-g.btn+3+4)%4)<((i-g.btn+3+4)%4));
+    const noise=bot?(Math.random()-.5)*.18:0, style=bot?[0,.08,-.09,-.04][i]:0;
+    const deep=Math.min(p.stack,Math.max(...g.p.filter(v=>v!==p&&!v.fold).map(v=>v.stack)));
+    const limps=g.log.filter(e=>e.st===0&&e.kind==='call').length;
+    let target=pref?(unopened?5+2*limps:Math.round(g.level*(inPosition?3:3.5))):Math.round(g.level+(ep+l.call)*(eq>.76?.70:.52));
+    target=Math.min(l.max,Math.max(l.min,target));
+    const edge=eq-odds, margin=g.st===3||l.call===p.stack?0:(inPosition?.025:.065);
+    if(unopened){
+      const cutoff=({BTN:.39,CO:.50,SB:.44,BB:.63})[position]+style+.025*limps;
+      close=Math.abs(q-cutoff)<.065;
+      if(l.raise&&q+noise>=cutoff){type='raise';why='A raise can win the blinds and build a pot against weaker hands. Your '+position+' seat and '+limps+' limper'+(limps===1?'':'s')+' shape the suggested size.';}
+      else if(!l.raise&&l.call&&eq>=odds){type='call';why='Raising is unavailable and your estimated equity covers the price of continuing.';}
+      else if(!l.call){type='check';why='You can see the flop for free from the big blind. Raising would build a larger pot with a marginal holding.';}
+      else if((bot&&i===2&&q+noise>.28)||(unopened&&limps&&position==='SB'&&q>.35)){type='call';why='The small price and existing callers make completing reasonable. Keep the pot small when you miss.';}
+      else {type='fold';why='This hand falls below the practice opening range from '+position+'. Weak kickers and acting early can make later streets expensive.';}
+    }else if(l.call){
+      const value=pref?q+noise>(g.level>=16?.945:.865)+style/3:eq+noise>(opp>1?.74:.70)+style/2 && edge>.23;
+      if(value&&l.raise){type='raise';why='Your hand is strong against the range suggested by the action. Raise for value if enough weaker hands can continue at this size.';}
+      else if(edge+noise<margin+style*.4 || (pref && g.level>=8 && q+noise<.54+style && l.call>ep*.16)){
+        type='fold';why=edge<0?'The estimated share of the pot falls short of the call price. Folding preserves the chips you would have to add.':'The immediate price understates the difficulty of realizing equity against this action. Domination and future bets favor a fold.';}
+      else{type='call';why=margin===0?'Your estimated share covers the price. Calling keeps weaker hands in and avoids isolating yourself against stronger holdings.':'The price and estimated equity support continuing. A call keeps the pot manageable while preserving weaker hands in the opposing range.';}
+      close=Math.abs(edge-margin)<.055;
+    } else {
+      const value=eq+noise>(opp===1?.61:.52)+style*.5;
+      const semi=opp===1&&inPosition&&drawPotential(p.hole,g.board)&&eq>.28&&deep>ep*.75;
+      const bluff=bot&&i!==2&&opp===1&&Math.random()<(i===3?.17:.08);
+      if(l.raise&&(value||semi||bluff)){type='raise';why=value?'Worse hands can continue against a moderate value bet. Size with the remaining stacks and the number of opponents in mind.':'A semi-bluff can fold out better hands now, and your draw can improve when called. Checking back is attractive against a persistent caller.';if(semi&&!value)close=true;}
+      else{type='check';why='Checking realizes equity without growing the pot. Against this many opponents, a bet needs enough worse calls or better folds.';}
+      close=close||Math.abs(eq-(opp===1?.61:.52))<.07;
+    }
+    if(type==='raise'&&deep<ep*.8&&!pref)target=Math.min(l.max,Math.max(l.min,g.level+deep));
+    const actionLine=g.log.filter(e=>e.st===g.st).map(e=>names[e.i]+' '+e.msg).join(' → ');
+    const endsBetting=(g.st===3||l.call===p.stack||!g.p.some(v=>v!==p&&!v.fold&&v.stack>0))&&opp===1&&l.call>0;
+    return {type,to:type==='raise'?target:0,eq,odds,why,close,call:l.call,pot:ep,st:g.st,board:g.board.slice(),hole:p.hole.slice(),position,opp,stack:p.stack,level:g.level,deep,actionLine,endsBetting};
+  }
+  return {names,styles,streets,classes,ranks,suits,rank,suit,face,pos,pot,quality,evaluate,handName,newHand,legal,act,advise,settle,equity};
+})();
+
+const chapters = [
+{group:'Foundations',title:'Read the table',intro:'Follow the chips and the button through one complete hand.',sections:[
+['Before the flop','Each player gets two private cards. The small blind posts 1 and the big blind posts 2. One big blind (BB) is therefore two chips. Everyone starts with 200 chips, or 100 BB, at this four-handed practice table. Stacks carry forward. An empty seat stack refills to 200 for the next hand.'],
+['Who acts first?','Preflop, action starts to the left of the big blind. At this table the order is cutoff (CO), button (BTN), small blind (SB), big blind (BB). On the flop, turn and river, action starts at the first live seat clockwise from the button. The button acts last when still in the hand.'],
+['Five possible actions','Check when you owe nothing. Bet to put the first chips in on a street. Call to match an outstanding bet. Raise to increase it. Fold to surrender your claim on the pot. The big blind may check if everyone simply matches the blind. A street ends when everyone who can still act has responded and matched the bet, or only one player remains.'],
+['From flop to river','Three shared cards form the flop. The turn adds one card and the river adds a fifth. At showdown use the best five cards from your seven. You may use both, one or neither of your private cards. If everyone else folds, the last player wins immediately.'],
+['All-ins and side pots','An all-in player can win only the layer matched by their contribution. If A puts in 20 and B and C each put in 50, all three contest 60. Only B and C contest the other 60. Folded contributions stay in the pot. Uncalled excess goes back to its owner. Each layer splits independently on ties.']
+],example:'With blinds 1/2, Ellis raises to 6. The increase over 2 was 4, so the next full raise must reach at least 10. A short all-in to 8 can be legal, but by itself it does not reopen raising for Ellis.',q:'You are the big blind. Everyone has either folded or called 2. What is the cost to see the flop?',opts:['Zero chips','One chip','Two more chips'],answer:0,why:'Your blind already matches the current bet. Checking keeps your hand live.'},
+{group:'Foundations',title:'Rank hands and break ties',intro:'Compare the best five cards in order, including kickers.',sections:[
+['Strongest to weakest','Straight flush → four of a kind → full house → flush → straight → three of a kind → two pair → one pair → high card. A royal flush is the ace-high straight flush. Suits have equal rank.'],
+['Compare like with like','For two pair compare the higher pair, then the lower pair, then the kicker. For a full house compare the three matching cards first. For a flush compare all five ranks from the top down. Unused sixth and seventh cards never break a tie.'],
+['Special cases','Aces can play low in A-2-3-4-5, which loses to a six-high straight. Straights cannot wrap around from king to two. On a paired board a flush can lose to a full house. A straight on the board can be improved if someone holds cards that extend it.'],
+['Relative strength','A pair of aces is formidable on A-K-7-2-2 if you hold A-Q (you actually play two pair). On 9-8-7-6-5 with three hearts, a single high pair adds nothing to the board straight. Always name the best five, then identify what could beat them.']
+],example:'Board K♣ K♦ 8♠ 5♥ 2♣. A♣ Q♦ beats A♥ J♥. Both play kings with an ace kicker, then the queen beats the jack.',q:'Board A♠ K♦ Q♣ J♥ 10♠. You have 2♣ 2♦ and your opponent has A♥ A♦. Who wins?',opts:['Pocket aces','Split pot','Pocket twos'],answer:1,why:'Both play the ace-high straight on the board. Neither player can improve it.'},
+{group:'Foundations',title:'Choose starting hands by position',intro:'Use a practical opening plan and change it when the action changes.',sections:[
+['Read a range','AKs means ace-king suited, AKo means offsuit, and 77+ means all pairs from sevens up. A range is a collection of possible hands. AA has six combinations, AKs four, and AKo twelve before cards are exposed.'],
+['A first four-handed opening plan','At around 100 BB, first in from CO, start with pairs, strong aces, suited broadways and better offsuit broadways. Add suited connectors and suited aces selectively. On the button, the blinds are the only players left, so add more suited kings, connected hands and playable offsuit hands. Treat borderline opens as experiments against specific blind tendencies.'],
+['The blinds','In the small blind, one rival remains but you act first after the flop. Choose hands that can withstand that disadvantage. In the big blind you have a discount and usually close preflop action against one opener. Defend wider against small button raises and tighter against large raises or a tight range.'],
+['Facing heat','Against an open, call hands with enough equity and playability or three-bet for value and selective pressure. A three-bet is the first re-raise, a four-bet the next. Against a tight early opener, A-J offsuit often makes a costly second-best top pair. Against a wide button opener it is a much stronger candidate.'],
+['Depth changes selection','Short effective stacks increase the value of high cards and pairs. Deep stacks and position help suited hands realize implied odds. A small pair flops a set or better only about 12% of the time. A deep opponent who rarely pays off can still make a set-mining call poor.']
+],example:'Same K♣ 9♦, two spots. Folded to you on the button against tight blinds, stealing is plausible. Facing a tight cutoff raise and a button re-raise, the same hand is an easy release.',q:'Which situation gives a marginal suited hand the strongest reason to enter?',opts:['Facing a four-bet out of position','First to act at a full table','Folded to you on the button against tight blinds'],answer:2,why:'Fewer opponents remain and you will act last after the flop.'},
+{group:'Poker math',title:'Price a call',intro:'Use the pot you can win and the amount you must add.',sections:[
+['Break-even equity','If the pot already contains the opponent’s bet, required equity = call ÷ (pot now + call). Facing 20 into 40, the pot now holds 60. Calling 20 makes the final pot 80, so the threshold is 25%. Chips you already invested are sunk.'],
+['Expected value','With action closed, no rake and heads-up play, call EV = equity × (pot now + call) − call. A 30% share of an 80-chip final pot is 24 chips. Subtract the 20-chip call and you earn 4 chips on average relative to folding. Equity counts your share of ties.'],
+['Handy prices','A one-third-pot bet needs 20% equity to call. A half-pot bet needs 25%, two-thirds pot about 29%, pot size 33%, and twice pot 40%. These numbers use the pot before the bet to name the size.'],
+['Future action matters','On earlier streets an opponent can bet again, forcing you off some potential winners. Implied odds count future chips you can win when you improve. Reverse implied odds count future chips lost after making a second-best hand. In a side pot use only money you can contest and consider each layer’s eligible opponents.']
+],example:'River pot 80, opponent bets 60. You risk 60 to contest 200 after your call, so you need 30%. If you beat 4 of 10 equally likely betting combinations and lose to 6, the call earns 20 chips on average.',q:'The pot was 60 and your opponent bets 30. What share do you need to call 30?',opts:['25%','33%','50%'],answer:0,why:'30 ÷ (60 + 30 + 30) = 25%.'},
+{group:'Poker math',title:'Count draws and clean outs',intro:'Estimate the chance of improving, then ask if the improvement wins.',sections:[
+['Common draws','With four cards to a flush on the flop you usually have nine unseen cards of that suit. An open-ended straight draw usually has eight outs. A gutshot usually has four. Overcards may count as partial outs against one pair and none against a set.'],
+['One card or two?','From the flop, a nine-out draw hits the turn 9/47 ≈ 19%. With two cards guaranteed it arrives by the river about 35% of the time, from 1 − (38/47 × 37/46). The rule of 2 per out for one card and 4 for two gives a rough estimate. Use the one-card price when another turn bet is likely.'],
+['Dirty outs and overlap','With 8♥ 7♥ on 6♥ 5♣ K♥, a four or nine makes a straight, and a heart makes a flush. Two of those straight outs are hearts. Count 9 + 8 − 2 = 15 distinct improvements. Against higher hearts or a set with redraws, winning equity can be lower.'],
+['Semi-bluffing','A semi-bluff has two routes to win. Better hands can fold immediately, or you can improve when called. A nut-flush draw is a more robust candidate than a dominated draw in a multiway pot.']
+],example:'Turn pot 50, opponent bets 50. You hold only a nine-out flush draw. With one card coming, 9/46 ≈ 20%, below the 33% immediate price. You need credible extra payoff to justify calling.',q:'You have a flush draw on the flop and face an all-in. Which estimate fits nine clean outs by the river?',opts:['About 19%','About 35%','About 50%'],answer:1,why:'The all-in guarantees both remaining cards without a further betting decision.'},
+{group:'Postflop play',title:'Read the flop in ranges',intro:'Ask which player has more strong hands on this specific board.',sections:[
+['A working range','Start with position and preflop action. Assign hands in groups such as overpairs, strong top pair, draws and air. After each bet ask which groups choose that size. Keep some unlikely hands at lower weights instead of pretending to know an exact holding.'],
+['Range and nut advantage','Range advantage means stronger hands on average. Nut advantage means more of the very strongest hands. A preflop raiser often has more strong aces on A-7-2 rainbow. The big blind can have more straights and two pair on low, connected boards. The precise ranges matter.'],
+['Continuation bets','A continuation bet comes from the prior street’s aggressor. A small bet on a dry high-card flop can pressure many missed hands cheaply. On 9♥ 8♥ 7♣, many defenders connect. Check more vulnerable hands and size strong value hands with draws and stack depth in mind.'],
+['Multiway adjustment','Each extra player makes it harder for a bluff to get through and increases the chance someone has a strong hand. Tighten thin value bets and weak draws. If two opponents each fold half the time independently, both fold only one quarter of the time.']
+],example:'You raise on the button with A♣ Q♠. The big blind calls. On A♦ 7♣ 2♠ a small value bet can get calls from worse aces and pairs. On 9♥ 8♥ 7♣, checking back is a reasonable starting point.',q:'Which board more often favors the big blind’s connected defending hands?',opts:['A♣ K♦ 2♠','K♦ K♣ 3♥','8♥ 7♥ 6♣'],answer:2,why:'The low connected board gives many defending hands two pair, straights or strong draws.'},
+{group:'Postflop play',title:'Choose a size and plan the pot',intro:'Choose the hands you want to call or fold before choosing a number.',sections:[
+['Value and pressure','A value bet earns chips from worse calls. A bluff earns chips by folding out better hands. A protection bet can deny equity to currently worse hands that would see a free card. If no worse hand calls and no better hand folds, checking often makes sense.'],
+['Small, large and polarized','Small bets can be called by many weak hands. Large bets generally need strong value and bluffs with limited showdown value. An overbet exceeds the pot and puts one-pair hands under pressure. Choose it when your range can credibly hold the strongest hands.'],
+['Effective stack and SPR','Effective stack is the smaller stack between two players. Stack-to-pot ratio (SPR) is the effective stack remaining divided by the pot, usually measured on the flop. With 80 behind and 40 in the pot, SPR is 2. Strong one-pair hands are easier to play for stacks at low SPR than at SPR 12.'],
+['Build a street plan','With 90 behind and 30 in the flop pot, a 15-chip bet and call make a 60-chip turn pot with 75 behind. Betting 30 and getting called makes 120 on the river with 45 behind. Work backward from plausible river stacks before betting the flop.'],
+['Reading the controls','A raise-to amount is your total contribution on this street. If you already put in 4, raising to 14 adds 10. The half-pot and pot shortcuts calculate a raise above the current bet using the pot after a hypothetical call. The table clamps sizes to legal limits.']
+],example:'On the river you hold a near-nut flush against a player who often calls with top pair. If they call a 40-chip bet nearly as often as 20, use the larger value size. If their range is mostly missed draws, a check can induce a bluff.',q:'There are 40 chips in the pot. You have 100 behind and your opponent has 60. What is the heads-up SPR?',opts:['1.5','2.5','4'],answer:0,why:'The opponent’s 60 is the effective stack, and 60 ÷ 40 = 1.5.'},
+{group:'Postflop play',title:'Navigate turns and rivers',intro:'Rebuild the range when a new card changes what can win.',sections:[
+['Turn cards','A blank changes few hand rankings. An overcard, a paired board or a completed draw can shift the nut advantage. Decide whether to barrel, take a free card or control the pot. Identify favorable river cards before calling a large turn bet.'],
+['Double barrels','Continue betting when the turn improves your actual hand, strengthens the hands you represent, gives useful equity or pressures a range full of weak pairs. A flop call filters out many weak hands. A second bluff needs a fresh reason.'],
+['River value','List the worse hands that call and the better hands that continue. Against a player who checks behind too often, bet your good hands yourself. Against someone who bluffs missed draws, checking a strong hand can earn an extra bet. Thin value becomes expensive if the opponent only continues with stronger hands.'],
+['Bluff catching','A bluff catcher beats the bluffs and loses to the value bets. If facing a pot-size river bet, you need to beat a third of the betting range. Count credible value and bluff combinations after the entire line. Their missed draws matter only if they actually bet them.']
+],example:'You hold Q♣ J♣ on Q♦ 7♠ 4♠ 2♥ 2♦. The river misses spades. Against a frequent bluffer your pair can catch missed draws. Against a player who checks missed spades and bets only strong queens or better, the same pair can fold.',q:'Which change most strongly improves a bluff-catching call, with price fixed?',opts:['You lost the last three hands','The opponent bets more missed draws on this line','You have invested more on earlier streets'],answer:1,why:'More genuine bluffs raise the proportion of the betting range you beat.'},
+{group:'Advanced strategy',title:'Construct bluffs with blockers',intro:'Account for the combinations your own cards remove.',sections:[
+['Combinations','For a pocket pair there are six starting combinations. If one card of that rank is on the board, only three combinations remain. If two are exposed, only one remains. Use similar counting for suited draws instead of treating each hand label as equally likely.'],
+['Choose a blocker','Holding A♠ on a board with exactly three spades prevents anyone else from having the nut spade flush. As a bluff it can remove strong calls. You still need credible value hands taking your line and an opponent capable of folding.'],
+['Unblock folds','When bluffing, prefer to leave the opponent’s likely folding hands available. When bluff-catching, holding a missed draw card can remove the very bluffs you hoped to beat. Start with the opponent’s frequencies, then use blockers to distinguish close candidate hands.'],
+['Calculate a pure bluff','Risk B to win the current pot P. With no equity when called, break-even folds = B/(P+B). Betting 30 into 60 needs more than one third folds. The required fold frequency is a different number from the opponent’s break-even calling equity.']
+],example:'You risk 50 into 100 with a missed draw. If the opponent folds 40%, EV = 0.40 × 100 − 0.60 × 50 = +10 chips. If they fold 25%, EV falls to −12.5.',q:'A pure pot-sized bluff needs what fold frequency to break even?',opts:['One third','Two thirds','One half'],answer:2,why:'Risking one pot to win one pot breaks even when folds and calls are equally frequent.'},
+{group:'Advanced strategy',title:'Balance, adapt and test reads',intro:'Build a baseline first, then deviate for an identifiable reason.',sections:[
+['Balanced play','In a simplified heads-up river model, a balanced polarized range makes a bluff catcher indifferent. A pot-sized bet offers the caller 2:1, so the bettor can have one bluff per two value combinations. This calculation assumes bluffs always lose and value always wins when called.'],
+['Minimum defense frequency','In that same toy model, MDF = P/(P+B). Facing a half-pot bet it is about 67%. It describes how often the whole range would continue to deny an automatic profit to zero-equity bluffs. Weak ranges and opponents who rarely bluff can justify more folding. Multiway defense is shared.'],
+['Exploit a tendency','Against a loose caller, value bet more and reduce pure bluffs. Against a tight player who overfolds, steal more small pots and respect unusual aggression. Against a frequent raiser, keep some strong hands in your calling range. Update each read with comparable opportunities and showdowns.'],
+['Practice opponents','Mara plays tighter and tends to press stronger hands. Ellis enters more pots and calls wider. Juno plays wider and adds more bluffs. These are randomized tendencies. A single action is weak evidence. Observe their lines and revise your own range assumptions.'],
+['What a solver answers','A solver estimates strategies for a specified game tree, positions, stacks, ranges, bet sizes and payoff model. Mixed strategies may choose several actions at similar value. This trainer uses sampled ranges and explicit coaching rules. A small equity difference is a reason to inspect assumptions.']
+],example:'A rival folded to three river bets. Before bluffing every river, ask how often they reached it with a weak range and how large those bets were. Three folds in dissimilar spots say little about the next one.',q:'For a balanced pot-sized river bet in the simple model, what fraction of the betting range is bluffs?',opts:['One third','One half','Two thirds'],answer:0,why:'One bluff plus two value hands yields a one-third bluff share and leaves a pure bluff catcher indifferent.'},
+{group:'Study routine',title:'Review hands and measure progress',intro:'Practice one decision at a time and judge it with the information you had.',sections:[
+['A ten-second checklist','Name your position, effective stack and pot. Identify the action and price. Assign the opponent a range, choose the worse hands that call or better hands that fold, then decide which next card or response would change your plan.'],
+['Use the review','Every decision preserves your hole cards, the public board, pot, stack, price and coach estimate at that instant. Equity samples plausible rival hands weighted by observed aggression and seat style, then runs out unseen cards. The coach applies opening, price and value thresholds. It does not compute the EV of every size or anticipate all future actions.'],
+['Separate decision and outcome','In the hand archive, select one expensive decision and reconstruct it before reading the coach. Name a plausible alternative and the read that would favor it. A good all-in can lose. A lucky river can reward a poor call. Revisit the decision before looking at the showdown.'],
+['Four practice sessions','Session 1: play 20 hands and name position and best five each time. Session 2: before ten calls, compute pot odds to within two percentage points. Session 3: predict a range and choose a size on ten flops. Session 4: replay five river decisions and count value and bluff combinations. Repeat the hardest session with new deals.'],
+['Track opportunities','VPIP is the fraction of dealt hands where a player voluntarily adds chips before the flop. PFR is the fraction where they raise preflop. Record opportunities along with counts. “Folded twice in two chances” carries less evidence than 40 folds in 50 comparable chances. Set a decision-quality target before checking chip results.']
+],example:'You call 20 on the river needing 25%. You estimate four bluffs and eight value hands and beat every bluff. Your 33% estimate supports calling even if this showdown reveals a value hand. The next review question is whether all four bluffs really bet.',q:'Which is the strongest review note?',opts:['I lost, so fold next time','I was due for a win','I needed 25% and estimated 33%. Recheck the bluff combinations.'],answer:2,why:'It captures the decision threshold and an assumption you can actually test.'},
+{group:'Study routine',title:'Transfer skills to other games',intro:'Understand where this cash-game practice stops generalizing.',sections:[
+['Full-ring and heads-up','With more players behind, early opens face more potential strong hands. Heads-up, the button posts the small blind and acts first preflop, then last after the flop. Ranges widen considerably. Adjust ranges and action order to the actual format.'],
+['Tournament pressure','Escalating blinds and antes reduce effective depth and reward steals. In payout tournaments chips do not always translate linearly to prize value. Near a bubble or pay jump, the independent chip model (ICM) can make a cash-game chip-profitable call unattractive, especially when a larger stack can eliminate you.'],
+['Rake and other formats','Rake removes part of a cash pot and can erase a thin edge. This practice game has no rake. Pot-limit games cap bet sizes. In Omaha you must use exactly two private cards and three board cards. Hold’em hand-reading habits alone do not transfer unchanged.'],
+['Variance and composure','Play chips let you train without a financial stake. At any stakes, define a session length and take a break when frustration starts changing your ranges. Short-term winnings measure both decisions and the order of the cards. Even a large sample requires context about opponents and format.'],
+['Live table procedure','Act in turn, keep chips visible and clarify ambiguous amounts with the dealer before acting. Announce “raise” and the total amount clearly before moving chips. In a live room, oversized-chip, verbal-action and showdown procedures depend on house rules.']
+],example:'Two identical A-Q decisions can differ when one is a deep cash game and the other is a short-stack tournament bubble. Describe depth, payout pressure and the opponent’s range before importing an answer from one format to the other.',q:'Which feature makes tournament chip value different near a payout bubble?',opts:['Changes in suit ranking','Payouts and elimination risk','Different straight rules'],answer:1,why:'Prize equity depends on the stack distribution and payout jumps, so chips can have nonlinear value.'}
+];
+const sources=[
+['Hold’em rules and betting rounds','PokerStars Learn','https://www.pokerstars.com/poker/learn/lesson/texas-holdem-rules/'],
+['Starting-hand selection','PokerStars Learn','https://www.pokerstars.com/poker/learn/lesson/starting-hands/'],
+['Pot odds and drawing equity','PokerStars Learn','https://www.pokerstars.com/poker/learn/lesson/pot-odds/'],
+['A beginner’s guide to combinatorics','GTO Wizard','https://blog.gtowizard.com/a-beginners-guide-to-poker-combinatorics/'],
+['Understanding blockers','GTO Wizard','https://blog.gtowizard.com/understanding-blockers/'],
+['The art of bluff catching','GTO Wizard','https://blog.gtowizard.com/the-art-of-bluff-catching-2/']
+];
+
+const $ = id => document.getElementById(id);
+const pct = v => Math.round(100*v)+'%';
+const signed = n => (n>0?'+':'')+n;
+const sn = n => String(n).padStart(3,'0');
+const cardsText = a => a.map(Poker.face).join(' ');
+const key = 'riverroom.practice.v1';
+let session, saveIssue=false;
+try {session=JSON.parse(localStorage.getItem(key)||'null');}catch{saveIssue=true;}
+if(!session || session.version!==1 || !session.game?.p || !Array.isArray(session.archive)){
+  session={version:1,game:Poker.newHand(),archive:[],hands:0,net:0,decisions:0,speed:'Standard',lessons:{}};
+}
+let g=session.game,view='table',chapter=0,timer=null,preview=null,showCoach=false,modal=null,selectedSize=null,quizResponse=null,returnFocus=null,chartPos='CO';
+function save(){try{localStorage.setItem(key,JSON.stringify(session));}catch{saveIssue=true;}}
+function card(c){return '<span class="card '+([1,2].includes(Poker.suit(c))?'redcard':'')+'" aria-label="'+Poker.face(c)+'"><b>'+Poker.ranks[c%13].replace('T','10')+'</b><em>'+Poker.suits[Poker.suit(c)]+'</em></span>';}
+function playerSeat(i){
+  const p=g.p[i],pos=Poker.pos(g,i),shown=i===0||(g.done&&!p.fold&&g.p.filter(v=>!v.fold).length>1);
+  return '<div class="seat s'+i+(p.fold?' folded':'')+(g.turn===i?' acting':'')+'">'+(shown?'<div class="hole">'+p.hole.map(card).join('')+'</div>':'<div class="backpair" aria-label="Two hidden cards"><i class="back"></i><i class="back"></i></div>')+
+  '<div class="plaque" title="'+Poker.styles[i]+'"><span class="avatar" aria-hidden="true">'+['♠','M','E','J'][i]+'</span><div><div class="seatname">'+p.name+' <span class="seatpos">'+pos+'</span></div><div class="stack">'+p.stack+' chips</div></div></div>'+
+  '<span class="last">'+(p.fold?'Folded':p.last || (g.turn===i?(i===0?'Your turn':'Thinking…'):(!p.stack&&!g.done?'All-in':p.bet&&!g.done?'Posted '+p.bet:'')))+'</span></div>';
+}
+function board(){return Array.from({length:5},(_,i)=>i<g.board.length?card(g.board[i]):'<span class="slot" aria-hidden="true">♢</span>').join('');}
+function wording(a){return a.type==='raise'?(a.level?'Raise to ':'Bet ')+a.to:a.type==='call'?'Call '+a.call:a.type==='check'?'Check':'Fold';}
+function head(k,title,sub,right=''){return '<div class="pagehead"><div><div class="kicker">'+k+'</div><h1>'+title+'</h1><p class="sub">'+sub+'</p></div>'+right+'</div>';}
+function feed(log,all=false){
+  let prev=-1;return (all?log:log.slice(-12)).map(e=>{
+    const tag=e.st!==prev?'<div class="feedstreet">'+Poker.streets[e.st]+'</div>':'';prev=e.st;
+    return tag+'<div class="logline"><span>'+Poker.names[e.i]+'</span><span>'+e.msg+'</span></div>';
+  }).join('');
+}
+function decision(){
+  if(g.done)return '<div class="between"><div><h3>'+outcome(g)+'</h3><p class="hintline">Hand '+sn(g.num)+' complete</p></div></div><div class="actions"><button data-do="review">Review hand</button><button class="primary" data-do="next">Deal next hand →</button></div>';
+  if(g.turn!==0)return '<h3>'+Poker.names[g.turn]+' is thinking<span aria-hidden="true">…</span></h3><p class="hintline">'+Poker.styles[g.turn]+' · '+Poker.pos(g,g.turn)+'</p><button class="thinbtn" data-do="skip">'+(g.p[0].fold?'Finish hand':'Skip to my decision')+' →</button>';
+  const l=Poker.legal(g,0),type=l.call?'Call '+l.call:'Check',raise=g.level?'Raise':'Bet';
+  if(selectedSize===null)selectedSize=Math.max(l.min,Math.min(l.max,g.st===0?(g.level===2?5:g.level*3):g.level+Math.round((Poker.pot(g)+l.call)*.5)));
+  return '<div class="between"><h3>Your decision</h3><span class="pill">'+Poker.pos(g,0)+' · '+(g.st?Poker.handName([...g.p[0].hole,...g.board]):cardsText(g.p[0].hole))+'</span></div><p class="hintline">'+(l.call?l.call+' chips to call.':'You can check for free.')+' You have '+g.p[0].stack+' chips behind.</p><div class="actions"><button class="foldbtn" data-do="fold" '+(!l.call?'disabled':'')+'>Fold</button><button class="callbtn" data-do="pass">'+type+'</button><button class="primary" id="raiseBtn" data-do="raise" '+(!l.raise?'disabled':'')+'>'+raise+(l.raise?' '+(g.level?'to ':'')+selectedSize:'')+'</button></div>'+
+  (l.raise?'<div class="raisebox"><div class="quick"><label>'+raise+' size <input id="size" type="number" step="1" min="'+l.min+'" max="'+l.max+'" value="'+selectedSize+'"></label><button data-size="min">Min</button><button data-size="half">½ pot</button><button data-size="pot">Pot</button><button data-size="all">All-in</button></div><div id="sizeError" class="warning" role="status" hidden></div></div>':'');
+}
+function coach(){
+  const own=g.turn===0&&!g.done, l=own?Poker.legal(g,0):null;
+  let body='<div class="contextgrid"><div class="metric"><small>Your position</small><b>'+Poker.pos(g,0)+'</b></div><div class="metric"><small>Call price</small><b>'+(l?(l.call?l.call+' chips':'Free'):'—')+'</b></div></div>';
+  if(own && showCoach){
+    const a=getAdvice();body+='<p class="coachtxt"><strong>'+wording(a)+'</strong> · '+pct(a.eq)+' estimated equity. '+a.why+'</p><button class="coachbtn" data-do="hint">Hide hint</button>';
+  }else if(own){body+='<p class="coachtxt">Choose your play first, or ask the coach for a range-based read.</p><button class="coachbtn" data-do="hint">◇ &nbsp; Reveal a hint</button>';}
+  else body+='<p class="coachtxt">'+(g.done?'Your decisions are ready to review.':'The coach will weigh the price, position and opposing ranges when action reaches you.')+'</p>';
+  const completed=g.reviews.filter(a=>a.st<g.st);
+  if(!g.done&&completed.length)body+='<button class="coachbtn" data-do="streetReview">Review completed streets →</button>';
+  return body;
+}
+function table(){
+  const speed='<label class="speed">Bot pace <select id="speed">'+['Standard','Quick','Instant'].map(x=>'<option '+(session.speed===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+  return head('Live practice','Practice table','No-limit Texas Hold’em &nbsp;·&nbsp; Four-handed cash game',speed)+
+  '<div class="layout"><section class="panel"><div class="panelhead between"><div><span class="handnum">Hand '+sn(g.num)+'</span><span class="pill street">'+(g.done?'Complete':Poker.streets[g.st])+'</span></div><span class="blind">Blinds <b>1 / 2</b> &nbsp;·&nbsp; Play chips</span></div><div class="arena"><div class="felt"></div><div class="centerfelt"><div class="potbadge"><i class="chipicon"></i> Pot &nbsp;'+Poker.pot(g)+'</div><div class="boards" aria-label="Community cards">'+board()+'</div></div>'+[1,2,3,0].map(playerSeat).join('')+'</div><div class="decision">'+decision()+'</div></section>'+
+  '<aside class="rail"><section class="railbox"><div class="railtop"><span class="symbol">◇</span><h2>Decision coach</h2></div>'+coach()+'</section><section class="railbox"><div class="railtop"><span class="symbol">≡</span><h2>Table action</h2></div><div class="feed" id="feed">'+feed(g.log)+'</div></section><section class="railbox"><div class="between" style="margin-bottom:14px"><h2>Your practice</h2><button class="thinbtn" data-nav="archive">History ↗</button></div><div class="sessionstats"><div><b>'+session.hands+'</b><small>Hands played</small></div><div><b>'+session.decisions+'</b><small>Decisions</small></div><div><b>'+signed(session.net)+'</b><small>Net chips</small></div></div></section></aside></div><p class="practicefoot">'+(saveIssue?'Browser storage is unavailable. Progress lasts for this visit.':'Progress saves in this browser when local storage is available.')+'</p>';
+}
+function outcome(h){
+  const paid=h.payout.filter(x=>!x.refund), ws=[...new Set(paid.flatMap(x=>x.winners))];
+  if(ws.length>1){return paid.every(x=>x.winners.length>1)?'Split pot':'Shared pots';}
+  const winner=ws[0]??h.p.findIndex(p=>!p.fold);
+  return (winner===0?'You win':Poker.names[winner]+' wins')+' '+paid.reduce((a,x)=>a+x.amount,0)+' chips';
+}
+function sourceList(){return '<details class="sources"><summary>Sources and further reading</summary>'+sources.map(x=>'<a target="_blank" rel="noopener" href="'+x[2]+'">'+x[0]+' · '+x[1]+' ↗</a>').join('')+'</details>';}
+function mathLab(){return '<section class="example"><div class="kicker">Pot odds calculator</div><div class="inline-lab"><label>Pot before bet<input type="number" min="0" id="labPot" value="60"></label><label>Opponent bet<input type="number" min="0" id="labBet" value="30"></label></div><p id="labResult">Call 30 to contest 120. Break even at 25% equity.</p></section>';}
+function rangeChart(){
+  let cells='',cutoff={CO:.50,BTN:.39,SB:.44}[chartPos],opened=0;
+  const rs=Poker.ranks.split('').reverse();
+  for(let row=0;row<13;row++)for(let col=0;col<13;col++){
+    const suited=row<col,pair=row===col,cards=[12-row,12-col+(suited?0:13)],raise=Poker.quality(cards)>=cutoff;
+    if(raise)opened+=pair?6:suited?4:12;
+    const label=rs[Math.min(row,col)]+rs[Math.max(row,col)]+(pair?'':suited?'s':'o');
+    cells+='<span class="'+(raise?'openhand':'')+'" title="'+label+' · '+(raise?'Raise':'Fold')+'">'+label+'<i class="sr">'+(raise?' raise':' fold')+'</i></span>';
+  }
+  return '<section class="example"><div class="kicker">Opening range explorer</div><h3 style="margin-top:0">First in at 100 BB</h3><p>Choose a seat to see the trainer’s baseline when everyone before you has folded. Highlighted hands open for a raise. Pairs run diagonally, suited hands above, offsuit below.</p><div class="choices">'+['CO','BTN','SB'].map(x=>'<button aria-pressed="'+(chartPos===x)+'" data-chart="'+x+'">'+x+'</button>').join('')+'</div><div class="rangegrid">'+cells+'</div><p class="snap">'+(opened/1326*100).toFixed(1)+'% of starting combinations open from '+chartPos+'. This practice chart uses a simplified hand score. Re-evaluate borderline hands against the players in the blinds.</p></section>';
+}
+function lessonContent(c){return c.sections.map(([t,s])=>'<h3>'+t+'</h3><p>'+s+'</p>').join('')+'<div class="example"><div class="kicker">Worked hand</div><p>'+c.example+'</p></div>';}
+function guide(){
+  const c=chapters[chapter];let prev='';
+  return head('Study library','Strategy guide',Object.keys(session.lessons).length+' of '+chapters.length+' chapter checks passed')+'<div class="guidegrid"><aside class="panel toc" aria-label="Chapters">'+chapters.map((l,i)=>{
+    const grp=l.group===prev?'':'<div class="tocgroup">'+l.group+'</div>';prev=l.group;
+    return grp+'<button data-chapter="'+i+'" class="'+(i===chapter?'selected':'')+'">'+(session.lessons[i]?'✓ &nbsp;':'')+l.title+'</button>';
+  }).join('')+'</aside><article class="panel article"><div class="kicker">'+c.group+' · Chapter '+(chapter+1)+'</div><h2>'+c.title+'</h2><p class="intro">'+c.intro+'</p>'+lessonContent(c)+(chapter===3?mathLab():chapter===2?rangeChart():'')+
+  '<div class="quiz"><div class="kicker">Check your read</div><p>'+c.q+'</p><div class="choices">'+c.opts.map((v,i)=>'<button data-quiz="'+i+'">'+v+'</button>').join('')+'</div><p role="status">'+(quizResponse===null?'':quizResponse===c.answer?'<span class="correct">Correct.</span> '+c.why:'<span class="wrong">Try again.</span> Revisit the worked hand above.')+'</p></div>'+sourceList()+'<div class="study-nav"><button data-chapter="'+(chapter-1)+'" '+(!chapter?'disabled':'')+'>← Previous</button>'+(chapter===chapters.length-1?'<button class="primary" data-nav="table">Practice a hand →</button>':'<button class="primary" data-chapter="'+(chapter+1)+'">Next chapter →</button>')+'</div></article></div>';
+}
+function archive(){
+  return head('Session notebook','Hand history','Revisit your last 120 hands, one decision at a time.')+'<section class="panel sheet">'+(session.archive.length?session.archive.map((h,i)=>{
+    const net=h.p[0].stack-h.p[0].start;
+    return '<button class="archrow" data-history="'+i+'"><b>#'+sn(h.num)+'</b><span class="cardtext">'+cardsText(h.p[0].hole)+'</span><span>'+outcome(h)+'</span><span class="'+(net>=0?'positive':'negative')+'">'+signed(net)+' &nbsp; ›</span></button>';
+  }).join(''):'<div class="empty"><h2>Your first hand is at the table</h2><p class="muted">Completed hands appear here with the board, betting action and decision reviews.</p><button class="primary" data-nav="table">Return to table</button></div>')+'</section>';
+}
+function review(h){
+  if(h.partial)return '<div class="dialoghead between"><div><div class="kicker">Hand '+sn(h.num)+' · Live review</div><h2 id="dialogTitle">Completed streets</h2></div><button class="thinbtn" data-do="close">Close ×</button></div>'+decisionCards(h.reviews)+'<div class="dialogfoot"><button class="primary" data-do="close">Resume hand →</button></div>';
+  const hero=h.p[0],net=hero.stack-hero.start,sd=h.p.filter(p=>!p.fold).length>1;
+  return '<div class="dialoghead between"><div><div class="kicker">Hand '+sn(h.num)+' · Debrief</div><h2 id="dialogTitle">Hand review</h2></div><button class="thinbtn" data-do="close" aria-label="Close review">Close ×</button></div><div class="resultsummary"><h3>'+outcome(h)+'</h3><p>Your result <b class="'+(net>=0?'positive':'negative')+'">'+signed(net)+' chips</b> · '+(sd?'Showdown':'Won by folds')+'</p><p>Board &nbsp;<span class="cardtext">'+(cardsText(h.board)||'No community cards')+'</span></p><div class="showrow">'+h.p.map((p,i)=>i===0||(!p.fold&&sd)?'<span>'+p.name+' · '+cardsText(p.hole)+(sd&&!p.fold?' · '+Poker.handName([...p.hole,...h.board]):'')+'</span>':'').join('')+'</div>'+
+  (h.payout.some(x=>x.refund)||new Set(h.payout.filter(x=>!x.refund).map(x=>x.winners.join(','))).size>1?h.payout.map(x=>'<div class="showrow">'+(x.refund?'Uncalled return':'Pot layer')+' · '+x.amount+' → '+x.winners.map(i=>Poker.names[i]).join(' + ')+'</div>').join(''):'')+'</div><div class="between"><h3>Your decisions</h3><span class="label">'+h.reviews.length+' reviewed</span></div>'+
+  decisionCards(h.reviews)+'<p class="coachtxt">Coach picks use estimated ranges and betting rules. They use only information available at the decision and do not establish a solver-optimal play. Earlier streets can require additional bets to realize equity.</p><details class="reviewactions"><summary>Full action history</summary>'+feed(h.log,true)+'</details><div class="dialogfoot"><button data-do="close">Close review</button>'+(h.num===g.num&&g.done?'<button class="primary" data-do="next">Deal next hand →</button>':'')+'</div>';
+}
+function decisionCards(reviews){
+  return reviews.map((a,i)=>{
+    const same=a.type===a.play.type, diff=same&&a.type==='raise'&&a.to!==a.play.to;
+    let sizing='';
+    if(diff)sizing=a.play.to>a.to?'Your larger size asks more of weaker hands. Identify the worse hands that would still call before choosing it.':'Your smaller size gives opponents a cheaper continue. Consider whether you want more calls or a higher price for draws.';
+    const ev=a.endsBetting?(a.eq*(a.pot+a.call)-a.call):null;
+    return '<section class="reviewcard"><div class="kicker">'+Poker.streets[a.st]+' · Decision '+(i+1)+'</div><p class="snap">'+a.position+' · '+a.opp+' opponent'+(a.opp===1?'':'s')+' · '+a.stack+' behind · Pot '+a.pot+' · '+a.call+' to call</p><p class="snap">Your cards '+cardsText(a.hole)+' &nbsp;|&nbsp; Board '+(cardsText(a.board)||'Undealt')+'</p><p class="snap">'+(a.actionLine||'First to act on this street')+'</p><h3>You chose '+wording({...a,...a.play}).toLowerCase()+'</h3><p class="read">Coach pick · '+wording(a)+(a.close?' · Close decision':'')+'</p><p>'+a.why+'</p>'+(sizing?'<p>'+sizing+'</p>':'')+'<p class="snap" style="margin:8px 0 0">Estimated equity '+pct(a.eq)+' · '+(a.call?'Break-even call equity '+pct(a.odds):'No call required')+(a.hinted?' · Hint viewed':'')+'</p>'+(ev!==null?'<p class="snap">Estimated call value vs. folding: '+signed(Math.round(ev*10)/10)+' chips, assuming the modeled opponent range.</p>':'')+'</section>';
+  }).join('')||'<p class="coachtxt">Action ended before you had a betting decision.</p>';
+}
+function openReview(h){returnFocus=document.activeElement;modal=h;render();}
+function getAdvice(){if(!preview)preview=Poker.advise(g,0);return preview;}
+function finish(){
+  if(!g.done || session.archive[0]?.num===g.num)return;
+  session.archive.unshift(g);session.archive=session.archive.slice(0,120);session.hands++;session.decisions+=g.reviews.length;session.net+=g.p[0].stack-g.p[0].start;modal=g;
+}
+function schedule(){clearTimeout(timer);if(view==='table'&&!modal&&!g.done&&g.turn!==0){
+  timer=setTimeout(()=>botStep(false),{Standard:950,Quick:320,Instant:20}[session.speed]||950);
+}}
+function render(){
+  const top=$('main');top.innerHTML=view==='table'?table():view==='guide'?guide():archive();
+  document.querySelectorAll('.nav').forEach(n=>{n.classList.toggle('active',n.dataset.nav===view);if(n.dataset.nav===view)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});
+  if($('feed'))$('feed').scrollTop=$('feed').scrollHeight;
+  const root=$('modalRoot');root.innerHTML=modal?'<div class="overlay"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">'+review(modal)+'</section></div>':'';
+  $('shell').inert=!!modal;
+  if(modal){root.querySelector('button').focus({preventScroll:true});}
+  schedule();
+}
+function botStep(skip){
+  clearTimeout(timer);
+  do{if(g.done||g.turn===0)break;const i=g.turn,a=Poker.advise(g,i,true);Poker.act(g,i,a);}
+  while(skip&&!g.done&&g.turn!==0);
+  finish();save();render();
+}
+function hero(type){
+  if(g.done||g.turn!==0)return;
+  const a=getAdvice(),l=Poker.legal(g,0),play={type:type==='pass'?(l.call?'call':'check'):type,to:selectedSize};
+  if(play.type==='raise'){
+    play.to=Number($('size').value);
+    if(!Number.isInteger(play.to)||play.to<l.min||play.to>l.max){const el=$('sizeError');el.hidden=false;el.textContent='Enter a whole-chip amount from '+l.min+' to '+l.max+'.';return;}
+  }
+  g.reviews.push({...a,play,hinted:!!a.hinted});Poker.act(g,0,play);
+  preview=null;showCoach=false;selectedSize=null;finish();save();render();
+}
+function closeModal(){modal=null;render();if(returnFocus?.isConnected)returnFocus.focus();else (document.querySelector('[data-do="review"]')||document.querySelector('.nav.active'))?.focus();}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.nav){view=b.dataset.nav;render();window.scrollTo(0,0);return;}
+  if(b.dataset.chapter!==undefined){chapter=Number(b.dataset.chapter);quizResponse=null;render();window.scrollTo(0,0);return;}
+  if(b.dataset.chart){chartPos=b.dataset.chart;const y=window.scrollY;render();window.scrollTo(0,y);document.querySelector('[data-chart="'+chartPos+'"]').focus({preventScroll:true});return;}
+  if(b.dataset.quiz!==undefined){quizResponse=Number(b.dataset.quiz);if(quizResponse===chapters[chapter].answer){session.lessons[chapter]=true;save();}const y=window.scrollY;render();window.scrollTo(0,y);return;}
+  if(b.dataset.history!==undefined){openReview(session.archive[Number(b.dataset.history)]);return;}
+  if(b.dataset.size){
+    const l=Poker.legal(g,0),n={min:l.min,half:g.level+Math.round((Poker.pot(g)+l.call)/2),pot:g.level+Poker.pot(g)+l.call,all:l.max}[b.dataset.size];
+    selectedSize=Math.max(l.min,Math.min(l.max,n));render();return;
+  }
+  switch(b.dataset.do){
+    case 'raise':case 'pass':case 'fold':hero(b.dataset.do);break;
+    case 'skip':botStep(true);break;
+    case 'hint':showCoach=!showCoach;if(showCoach)getAdvice().hinted=true;render();break;
+    case 'review':openReview(g);break;
+    case 'streetReview':openReview({partial:true,num:g.num,reviews:g.reviews.filter(a=>a.st<g.st)});break;
+    case 'close':closeModal();break;
+    case 'next':if(!g.done)break;modal=null;g=Poker.newHand(g);session.game=g;view='table';preview=null;selectedSize=null;showCoach=false;finish();save();render();window.scrollTo(0,0);break;
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='size'){selectedSize=Number(e.target.value);$('raiseBtn').textContent=(g.level?'Raise to ':'Bet ')+e.target.value;$('sizeError').hidden=true;}
+  if(['labPot','labBet'].includes(e.target.id)){const p=Number($('labPot').value),b=Number($('labBet').value);$('labResult').textContent=p>=0&&b>0?'Call '+b+' to contest '+(p+2*b)+'. Break even at '+pct(b/(p+2*b))+' equity.':'Enter a nonnegative pot and a positive bet.';}
+});
+document.addEventListener('change',e=>{if(e.target.id==='speed'){session.speed=e.target.value;save();schedule();}});
+document.addEventListener('keydown',e=>{
+  if(modal&&e.key==='Escape'){closeModal();return;}
+  if(modal&&e.key==='Tab'){
+    const els=[...$('modalRoot').querySelectorAll('button, summary, a[href]')],first=els[0],last=els.at(-1);
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+finish();save();render();
+</script></body></html>
